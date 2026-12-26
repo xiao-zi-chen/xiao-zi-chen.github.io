@@ -93,6 +93,10 @@ main { flex: 1 }
 .contact .icon { width: 17px; height: 17px }
 .scholar-section { margin-top: 40px }
 .research-copy { text-wrap: pretty }
+.section-heading-row { display: flex; align-items: center; gap: 20px; }
+.section-heading-row .section-heading { flex: 1; margin-bottom: 0; }
+.scholar-link { flex: none; color: var(--accent); font-size: 14px; font-weight: 650; }
+.scholar-link .icon { width: 15px; height: 15px; margin-left: 4px; vertical-align: -2px; }
 .section-heading { font-size: 31px; line-height: 1.25; font-weight: 605; margin: 0 0 18px; display: flex; gap: 22px; align-items: center }
 .section-heading::after { content: ""; flex: 1; height: 1px; background: var(--border) }
 .research-copy strong { font-weight: 620; color: var(--ink) }
@@ -111,12 +115,26 @@ main { flex: 1 }
 .paper h3 { font-size: 22px; font-weight: 600 }
 .paper h3 a { color: var(--ink) }
 .paper p { margin-top: 5px; font-size: 15px }
+.paper-summary { color: var(--soft); max-width: 78ch; }
 .citation a { margin-left: 14px; font-weight: 680 }
 .paper summary { cursor: pointer; width: fit-content; margin-top: 5px; font-size: 14px; font-weight: 620 }
 .paper pre { white-space: pre-wrap; background: var(--wash); padding: 16px; margin: 10px 0 2px; font-size: 14px; line-height: 1.6 }
 .copy-bib { width: auto; border-radius: 4px; padding-inline: 8px; font-size: 14px; color: var(--accent) }
 .not-found { padding-block: 100px }
 .not-found h1 { margin-bottom: 10px }
+.timeline { border-top: 1px solid var(--border); }
+.timeline article { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+.timeline h3 { font-size: 20px; font-weight: 620; }
+.timeline p { margin-top: 3px; font-family: var(--serif); font-size: 16px; color: var(--soft); }
+.timeline > article > span { flex: none; color: var(--muted); font-size: 14px; }
+.english-note { margin-top: 14px; font-size: 15px; color: var(--soft); }
+.english-note strong { color: var(--ink); margin-right: 10px; }
+.competition-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; border-top: 1px solid var(--border); }
+.competition { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--border); }
+.competition h3 { font-size: 16px; font-weight: 620; }
+.competition-result { display: flex; justify-content: flex-end; gap: 12px; align-items: baseline; color: var(--accent); font-size: 13px; text-align: right; }
+.competition-result strong { font-weight: 680; }
+.competition-result span { flex: none; color: var(--muted); }
 
 /* Preserve deep links and the reading layout of the archived articles. */
 .archive { max-width: 1120px; width: min(1120px,88%) }
@@ -253,6 +271,9 @@ dialog::backdrop { background: rgb(5 15 39 / 42%); backdrop-filter: blur(4px) }
   .contact .icon { width: 16px; height: 16px }
   .scholar-section { margin-top: 36px }
   .section-heading { font-size: 26px; margin-bottom: 14px; gap: 15px }
+  .section-heading-row { align-items: baseline; gap: 10px; }
+  .section-heading-row .section-heading { margin-bottom: 0; }
+  .scholar-link { font-size: 12px; }
   .software { display: block; padding: 4px 0 20px }
   .software + .software { padding-top: 20px }
   .project-info { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; margin-bottom: 10px }
@@ -260,6 +281,14 @@ dialog::backdrop { background: rgb(5 15 39 / 42%); backdrop-filter: blur(4px) }
   .project-info span { font-size: 12px; margin: 0 }
   .project-info .icon { width: 13px; margin-left: 4px }
   .project-copy, .paper p { font-size: 14px; line-height: 1.65 }
+  .timeline article { display: block; padding: 13px 0; }
+  .timeline > article > span { display: block; margin-top: 2px; }
+  .timeline h3 { font-size: 18px; }
+  .competition-list { display: block; }
+  .competition { display: block; padding: 12px 0; }
+  .competition h3 { font-size: 17px; }
+  .competition-result { justify-content: flex-start; margin-top: 4px; text-align: left; font-size: 13px; }
+  .competition-result span { margin-left: 10px; }
   .colophon { flex-wrap: wrap; font-size: 12px; gap: 8px; padding: 18px 0 24px; margin-top: 30px }
   .colophon nav { gap: 15px }
   .page-heading { padding: 26px 0 }
