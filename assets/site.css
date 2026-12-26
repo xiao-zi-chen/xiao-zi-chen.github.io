@@ -120,6 +120,15 @@ main { flex: 1 }
 .paper summary { cursor: pointer; width: fit-content; margin-top: 5px; font-size: 14px; font-weight: 620 }
 .paper pre { white-space: pre-wrap; background: var(--wash); padding: 16px; margin: 10px 0 2px; font-size: 14px; line-height: 1.6 }
 .copy-bib { width: auto; border-radius: 4px; padding-inline: 8px; font-size: 14px; color: var(--accent) }
+.open-source-highlight { display: flex; align-items: baseline; gap: 14px; margin: 2px 0 18px; color: var(--accent); font-size: 14px; }
+.open-source-highlight strong { font-weight: 700; }
+.open-source-highlight span { color: var(--soft); }
+.visual-strip { display: flex; gap: 14px; margin-top: 24px; padding-bottom: 4px; overflow-x: auto; scrollbar-width: thin; }
+.visual-card { flex: 1 1 0; min-width: 0; color: var(--soft); }
+.visual-card figure { min-width: 0; }
+.visual-card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--border); border-radius: 8px; background: var(--wash); }
+.visual-card figcaption { margin-top: 7px; font-size: 12px; line-height: 1.45; }
+.visual-card:hover img { border-color: var(--accent); }
 .not-found { padding-block: 100px }
 .not-found h1 { margin-bottom: 10px }
 .timeline { border-top: 1px solid var(--border); }
@@ -281,6 +290,11 @@ dialog::backdrop { background: rgb(5 15 39 / 42%); backdrop-filter: blur(4px) }
   .project-info span { font-size: 12px; margin: 0 }
   .project-info .icon { width: 13px; margin-left: 4px }
   .project-copy, .paper p { font-size: 14px; line-height: 1.65 }
+  .open-source-highlight { display: block; margin-bottom: 15px; }
+  .open-source-highlight span { display: block; margin-top: 2px; }
+  .visual-strip { margin-top: 20px; gap: 12px; }
+  .visual-card { flex: 0 0 72%; }
+  .visual-card figcaption { font-size: 12px; }
   .timeline article { display: block; padding: 13px 0; }
   .timeline > article > span { display: block; margin-top: 2px; }
   .timeline h3 { font-size: 18px; }
