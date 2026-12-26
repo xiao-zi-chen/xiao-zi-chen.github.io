@@ -123,9 +123,11 @@ main { flex: 1 }
 .open-source-highlight { display: flex; align-items: baseline; gap: 14px; margin: 2px 0 18px; color: var(--accent); font-size: 14px; }
 .open-source-highlight strong { font-weight: 700; }
 .open-source-highlight span { color: var(--soft); }
-.project-visual, .paper-visual { display: block; width: min(360px, 100%); margin-top: 15px; }
-.project-visual { grid-column: 1 / -1; }
-.project-visual img, .paper-visual img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--border); border-radius: 8px; background: var(--wash); }
+.project-visuals, .paper-visuals { display: flex; flex-wrap: wrap; gap: 12px; grid-column: 1 / -1; margin-top: 15px; }
+.project-visual, .paper-visual { display: block; flex: 1 1 270px; width: min(360px, 100%); max-width: 360px; }
+.project-visual figure, .paper-visual figure { margin: 0; }
+.project-visual img, .paper-visual img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; border: 1px solid var(--border); border-radius: 8px; background: var(--wash); }
+.project-visual figcaption, .paper-visual figcaption { margin-top: 5px; color: var(--muted); font-size: 12px; line-height: 1.4; }
 .project-visual:hover img, .paper-visual:hover img { border-color: var(--accent); }
 .not-found { padding-block: 100px }
 .not-found h1 { margin-bottom: 10px }
@@ -291,7 +293,8 @@ dialog::backdrop { background: rgb(5 15 39 / 42%); backdrop-filter: blur(4px) }
   .project-copy, .paper p { font-size: 14px; line-height: 1.65 }
   .open-source-highlight { display: block; margin-bottom: 15px; }
   .open-source-highlight span { display: block; margin-top: 2px; }
-  .project-visual, .paper-visual { width: min(360px, 100%); margin-top: 13px; }
+  .project-visuals, .paper-visuals { gap: 10px; margin-top: 13px; }
+  .project-visual, .paper-visual { flex: 1 1 calc(50% - 5px); width: auto; min-width: 0; max-width: none; }
   .timeline article { display: block; padding: 13px 0; }
   .timeline > article > span { display: block; margin-top: 2px; }
   .timeline h3 { font-size: 18px; }
