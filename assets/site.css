@@ -266,7 +266,8 @@ dialog::backdrop { background: rgb(5 15 39 / 42%); backdrop-filter: blur(4px) }
 @media (max-width: 710px) {
   .wrap { width: calc(100% - 40px) }
   .masthead { min-height: 64px; gap: 10px 12px; flex-wrap: wrap; padding-block: 10px }
-  .masthead nav { font-size: 13px; gap: clamp(12px,4vw,25px) }
+  .masthead nav { min-width: 0; max-width: 100%; overflow-x: auto; white-space: nowrap; font-size: 13px; gap: clamp(12px,4vw,25px) }
+  .masthead nav a { flex: none; }
   .monogram { font-size: 26px }
   .utilities button { width: 31px }
   .utilities .icon { width: 17px }
