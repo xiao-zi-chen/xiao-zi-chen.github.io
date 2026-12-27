@@ -101,7 +101,7 @@ main { flex: 1 }
 .bio-art { position: relative; justify-self: end; width: min(100%, 250px); text-align: center; animation: gentle-float 8s ease-in-out infinite; }
 .bio-art img { display: block; width: 100%; height: auto; }
 .bio-art span { display: inline-block; margin-top: -5px; color: var(--muted); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
-.bio-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.bio-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
 .bio-stats div { display: flex; align-items: baseline; gap: 10px; padding: 14px 18px; border: 1px solid var(--border); border-radius: 14px; background: color-mix(in srgb, var(--card) 82%, transparent); }
 .bio-stats strong { color: var(--ink); font-family: var(--serif); font-size: 20px; font-weight: 700; white-space: nowrap; }
 .bio-stats span { color: var(--muted); font-size: 12px; }
