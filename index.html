@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yucheng Xiao · Academic Homepage</title>
-  <meta name="description" content="Yucheng Xiao, PhD student in the iLearn Lab at Harbin Institute of Technology, Shenzhen. Research interests and open-source contributions.">
+  <meta name="description" content="Yucheng Xiao is a PhD student and computer vision researcher working on RGB-D perception, 3D vision, robust representations, and open-source research tools.">
   <meta name="author" content="Yucheng Xiao">
+  <meta name="keywords" content="Yucheng Xiao, computer vision, RGB-D, 3D vision, unseen object instance segmentation, depth completion, robust representation, machine learning, open source">
   <link rel="canonical" href="https://xiao-zi-chen.github.io/">
   <meta property="og:title" content="Yucheng Xiao · Academic Homepage">
-  <meta property="og:description" content="Yucheng Xiao, PhD student in the iLearn Lab at Harbin Institute of Technology, Shenzhen. Research interests and open-source contributions.">
+  <meta property="og:description" content="Yucheng Xiao is a PhD student and computer vision researcher working on RGB-D perception, 3D vision, robust representations, and open-source research tools.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://xiao-zi-chen.github.io/">
   <meta property="og:image" content="https://xiao-zi-chen.github.io/assets/share.jpg">
@@ -17,7 +18,7 @@
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Yucheng Xiao","url":"https://xiao-zi-chen.github.io/","sameAs":["https://github.com/xiao-zi-chen"],"jobTitle":"PhD Student","affiliation":[{"@type":"Organization","name":"iLearn Lab, Harbin Institute of Technology, Shenzhen","url":"https://ilearn.hitsz.edu.cn/"},{"@type":"Organization","name":"HKUDS","url":"https://github.com/HKUDS"}],"alumniOf":{"@type":"CollegeOrUniversity","name":"Northeastern University","url":"https://english.neu.edu.cn/"}}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Yucheng Xiao","url":"https://xiao-zi-chen.github.io/","sameAs":["https://github.com/xiao-zi-chen","https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/","https://arxiv.org/abs/2612.37311","https://openreview.net/forum?id=VBuqRJIIHa"],"jobTitle":"PhD Student","affiliation":[{"@type":"Organization","name":"iLearn Lab, Harbin Institute of Technology, Shenzhen","url":"https://ilearn.hitsz.edu.cn/"},{"@type":"Organization","name":"HKUDS","url":"https://github.com/HKUDS"}],"alumniOf":{"@type":"CollegeOrUniversity","name":"Northeastern University","url":"https://english.neu.edu.cn/"},"knowsAbout":["computer vision","RGB-D perception","3D vision","unseen object instance segmentation","robust geometric representations","depth sensing and missing-depth evaluation","open-source research software"]}}</script>
     <script>
     let scheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     try { scheme = localStorage.getItem('scheme') || scheme; } catch {}
@@ -57,6 +58,30 @@
 
 <section id="open-source" class="scholar-section" aria-labelledby="projects-title">
   <h2 id="projects-title" class="section-heading">Open Source</h2>
+    <article class="software">
+      <div class="project-info">
+        <h3><a target="_blank" rel="noopener" href="https://github.com/xiao-zi-chen/ProxFill">ProxFill<svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 18.5 18 6M6.5 6H18v11.5"/></svg></a></h3>
+        <span>RGB-D perception <i aria-hidden="true">·</i> Python</span>
+      </div>
+      <div class="project-copy">
+        <p>A training-free local XYZ intervention for RGB-D unseen object instance segmentation.</p>
+        <p>Paper, interactive demo, paired results viewer, and reproducibility records are available from the <a class="ref" target="_blank" rel="noopener" href="https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/" aria-label="Open the ProxFill project site">project site<svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 18.5 18 6M6.5 6H18v11.5"/></svg></a>.</p>
+      </div>
+      <div class="project-visuals">
+        <a class="project-visual" href="https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/" target="_blank" rel="noopener">
+          <figure>
+            <img src="/img/gallery/projects/proxfill-method.png" alt="ProxFill method figure for invalid RGB-D depth handling">
+            <figcaption>Method</figcaption>
+          </figure>
+        </a>
+        <a class="project-visual" href="https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/" target="_blank" rel="noopener">
+          <figure>
+            <img src="/img/gallery/projects/proxfill-example.png" alt="ProxFill qualitative RGB-D segmentation comparison">
+            <figcaption>Qualitative case</figcaption>
+          </figure>
+        </a>
+      </div>
+    </article>
     <article class="software">
       <div class="project-info">
         <h3><a target="_blank" rel="noopener" href="https://github.com/iLearn-Lab/NovelClaw">NovelClaw<svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 18.5 18 6M6.5 6H18v11.5"/></svg></a></h3>
@@ -153,7 +178,7 @@
     <article class="paper">
       <h3><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.37311">Invalid Depth Is Not Missing Depth</a></h3>
       <p class="authors"><strong>Yucheng Xiao</strong>, Tinghe Zhang, Haojia Xiang, Shilei Chen, Jiaxing Li, Jiaheng Chen</p>
-      <p class="citation"><em>ICLR 2027 submission - arXiv preprint</em>, 2026 <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.37311">arXiv</a></p>
+      <p class="citation"><em>ICLR 2027 · arXiv preprint</em>, 2026 <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.37311">arXiv</a> · <a target="_blank" rel="noopener" href="https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/">project site</a></p>
       <p class="paper-summary">An analysis of invalid versus missing RGB-D measurements and a geometry-aware intervention for depth robustness.</p>
                   <div class="paper-visuals">
         <a class="paper-visual" href="https://arxiv.org/abs/2612.37311" target="_blank" rel="noopener">

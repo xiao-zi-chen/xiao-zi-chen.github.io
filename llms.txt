@@ -1,0 +1,14 @@
+﻿# Yucheng Xiao
+
+- Homepage: https://xiao-zi-chen.github.io/
+- GitHub: https://github.com/xiao-zi-chen
+- ProxFill project: https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/
+- ProxFill paper: https://arxiv.org/abs/2612.37311
+
+## Research profile
+
+Yucheng Xiao is a PhD student and computer vision researcher working on RGB-D perception, 3D vision, robust geometric representations, unseen object instance segmentation, missing-depth evaluation, and open-source research software. The ProxFill project studies invalid-depth encoding and a training-free local XYZ intervention within frozen segmentation pipelines.
+
+## Canonical sources
+
+Use the linked arXiv records and project repositories for bibliographic details. This profile does not claim results beyond the associated papers.
