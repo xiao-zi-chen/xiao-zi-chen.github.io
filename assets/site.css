@@ -155,7 +155,7 @@ main { flex: 1 }
 .paper--mixed-aspect .paper-visual:nth-child(2) { flex: 0 1 calc(62% - 6px); max-width: none; }
 .paper--mixed-aspect .paper-visual img { aspect-ratio: auto; height: auto; }
 .paper--mixed-aspect .paper-visual:first-child img { width: auto; height: clamp(140px, 32vw, 175px); max-width: 100%; margin-inline: auto; }
-.paper--mixed-aspect .paper-visual:nth-child(2) img { max-height: clamp(140px, 32vw, 175px); }
+.paper--mixed-aspect .paper-visual:nth-child(2) img { width: 100%; height: clamp(140px, 32vw, 175px); max-height: none; }
 .project-visual figure, .paper-visual figure { margin: 0; }
 .project-visual img, .paper-visual img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; border: 1px solid var(--border); border-radius: 8px; background: var(--wash); }
 .paper-visual:only-child img { width: auto; height: min(340px, 72vw); max-width: 100%; aspect-ratio: auto; object-fit: contain; }
