@@ -45,7 +45,10 @@ body {
   display: flex;
   flex-direction: column;
   color: var(--body);
-  background: var(--bg);
+  background:
+    radial-gradient(circle at 10% 5%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 28rem),
+    radial-gradient(circle at 92% 22%, color-mix(in srgb, #6f9fc0 10%, transparent), transparent 30rem),
+    var(--bg);
   font: 500 16px/1.7 Manrope, "PingFang SC", "Microsoft YaHei", sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-wrap: anywhere;
@@ -67,6 +70,8 @@ button:hover { background: var(--wash) }
 .skip { position: fixed; top: -100px; padding: 12px; background: var(--card); z-index: 10 }
 .skip:focus { top: 0 }
 .wrap { width: min(970px, 88%); margin-inline: auto }
+.masthead, .colophon { width: min(1240px, 92%) }
+.academic { width: min(1380px, 92%) }
 main { flex: 1 }
 .masthead, .utilities, nav, .colophon, .contact, .contact a { display: flex; align-items: center }
 .masthead { min-height: 78px; gap: 27px; border-bottom: 1px solid var(--border) }
@@ -80,18 +85,32 @@ main { flex: 1 }
 .colophon nav { gap: 23px }
 .colophon .icon { width: 16px }
 .academic h1, .academic h2, .academic h3 { font-family: var(--serif) }
-.bio { display: grid; grid-template-columns: minmax(0, 1fr) 27%; align-items: center; gap: 5%; padding-top: 44px }
-.biography h1 { margin: 0 0 20px -.025em; font-size: clamp(47px,5.3vw,64px); letter-spacing: -.045em; line-height: 1.07; font-weight: 610 }
+.bio { padding-top: 30px; }
+.bio-banner { position: relative; overflow: hidden; border: 1px solid color-mix(in srgb, var(--border) 80%, transparent); border-radius: 24px; box-shadow: 0 18px 50px rgb(22 47 71 / 10%); isolation: isolate; }
+.bio-banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(8 24 45 / 18%), transparent 48%, rgb(8 24 45 / 8%)); pointer-events: none; }
+.bio-banner img { display: block; width: 100%; height: clamp(190px, 20vw, 285px); object-fit: cover; object-position: center 52%; transition: transform .8s ease; }
+.bio-banner:hover img { transform: scale(1.025); }
+.bio-banner-caption { position: absolute; z-index: 1; right: 18px; bottom: 16px; display: flex; gap: 8px; color: white; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.bio-banner-caption span { padding: 7px 10px; border: 1px solid rgb(255 255 255 / 45%); border-radius: 999px; background: rgb(8 24 45 / 34%); backdrop-filter: blur(8px); }
+.bio-body { display: grid; grid-template-columns: minmax(0, 1fr) 24%; align-items: center; gap: 6%; margin-top: 22px; padding: 28px 34px 24px; border: 1px solid var(--border); border-radius: 20px; background: color-mix(in srgb, var(--card) 88%, transparent); box-shadow: 0 14px 42px rgb(22 47 71 / 6%); }
+.biography h1 { margin: 4px 0 18px -.025em; font-size: clamp(47px,5.3vw,64px); letter-spacing: -.045em; line-height: 1.07; font-weight: 610 }
+.bio-kicker { color: var(--accent); font-size: 13px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
 .biography p, .research-copy { font-family: var(--serif); font-size: 19px; font-weight: 405; line-height: 1.65; letter-spacing: -.007em }
 .biography p { text-wrap: pretty }
 .biography p + p { margin-top: 10px }
-.bio img { width: 100%; height: auto }
+.bio-art { position: relative; justify-self: end; width: min(100%, 250px); text-align: center; animation: gentle-float 8s ease-in-out infinite; }
+.bio-art img { display: block; width: 100%; height: auto; }
+.bio-art span { display: inline-block; margin-top: -5px; color: var(--muted); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+.bio-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.bio-stats div { display: flex; align-items: baseline; gap: 10px; padding: 14px 18px; border: 1px solid var(--border); border-radius: 14px; background: color-mix(in srgb, var(--card) 82%, transparent); }
+.bio-stats strong { color: var(--ink); font-family: var(--serif); font-size: 20px; font-weight: 700; white-space: nowrap; }
+.bio-stats span { color: var(--muted); font-size: 12px; }
 .academic p a, .paper a, .paper summary { color: var(--accent) }
 .academic a:hover, .paper summary:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px }
 .contact { margin-top: 23px; gap: 22px; font-size: 14px; font-weight: 650; color: var(--ink); flex-wrap: wrap }
 .contact a { gap: 8px }
 .contact .icon { width: 17px; height: 17px }
-.scholar-section { margin-top: 40px }
+.scholar-section { margin-top: 54px }
 .research-copy { text-wrap: pretty }
 .section-heading-row { display: flex; align-items: center; gap: 20px; }
 .section-heading-row .section-heading { flex: 1; margin-bottom: 0; }
@@ -100,22 +119,24 @@ main { flex: 1 }
 .section-heading { font-size: 31px; line-height: 1.25; font-weight: 605; margin: 0 0 18px; display: flex; gap: 22px; align-items: center }
 .section-heading::after { content: ""; flex: 1; height: 1px; background: var(--border) }
 .research-copy strong { font-weight: 620; color: var(--ink) }
-.software { display: grid; grid-template-columns: 23% minmax(0, 1fr); gap: 3%; padding: 8px 0 25px }
-.software + .software, .paper + .paper { border-top: 1px solid var(--border); padding-top: 25px }
-.software:last-child { padding-bottom: 0 }
+.software-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.software { position: relative; display: flex; min-width: 0; flex-direction: column; gap: 14px; overflow: hidden; padding: 24px; border: 1px solid var(--border); border-radius: 18px; background: color-mix(in srgb, var(--card) 90%, transparent); box-shadow: 0 12px 30px rgb(22 47 71 / 5%); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.software::before, .paper::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, var(--accent), color-mix(in srgb, #6f9fc0 80%, var(--accent))); opacity: .78; }
+.software:hover, .paper:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 50%, var(--border)); box-shadow: 0 18px 42px rgb(22 47 71 / 12%); }
 .project-info h3 { font-size: 23px; font-weight: 640; line-height: 1.2 }
 .project-info .icon { color: var(--accent); width: 15px; margin: 0 0 4px 6px }
 .project-info span { display: block; font-size: 13px; color: var(--muted); font-weight: 580; margin-top: 8px }
 .project-info i { padding-inline: 3px; font-style: normal }
-.project-copy { font-size: 15px; line-height: 1.7 }
+.project-copy { font-size: 15px; line-height: 1.7; min-height: 96px; }
 .project-copy p + p { margin-top: 5px; color: var(--soft) }
 .ref { white-space: nowrap; font-size: .86em; font-weight: 700; margin-left: 2px }
 .ref .icon { width: 14px; height: 14px; margin-bottom: 2px }
-.paper { padding: 6px 0 22px }
+.publication-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.paper { position: relative; display: flex; min-width: 0; flex-direction: column; padding: 24px; border: 1px solid var(--border); border-radius: 18px; background: color-mix(in srgb, var(--card) 90%, transparent); box-shadow: 0 12px 30px rgb(22 47 71 / 5%); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
 .paper h3 { font-size: 22px; font-weight: 600 }
 .paper h3 a { color: var(--ink) }
 .paper p { margin-top: 5px; font-size: 15px }
-.paper-summary { color: var(--soft); max-width: 78ch; }
+.paper-summary { color: var(--soft); max-width: none; }
 .citation a { margin-left: 14px; font-weight: 680 }
 .paper summary { cursor: pointer; width: fit-content; margin-top: 5px; font-size: 14px; font-weight: 620 }
 .paper pre { white-space: pre-wrap; background: var(--wash); padding: 16px; margin: 10px 0 2px; font-size: 14px; line-height: 1.6 }
@@ -123,12 +144,18 @@ main { flex: 1 }
 .open-source-highlight { display: flex; align-items: baseline; gap: 14px; margin: 2px 0 18px; color: var(--accent); font-size: 14px; }
 .open-source-highlight strong { font-weight: 700; }
 .open-source-highlight span { color: var(--soft); }
-.project-visuals, .paper-visuals { display: flex; flex-wrap: wrap; gap: 12px; grid-column: 1 / -1; margin-top: 15px; }
-.project-visual, .paper-visual { display: block; flex: 1 1 270px; width: min(360px, 100%); max-width: 360px; }
+.project-visuals, .paper-visuals { display: flex; flex-wrap: wrap; gap: 12px; width: 100%; margin-top: auto; padding-top: 8px; }
+.project-visual, .paper-visual { display: block; flex: 1 1 220px; width: min(360px, 100%); max-width: 360px; }
+.project-visual:only-child, .paper-visual:only-child { flex-basis: 100%; max-width: none; }
 .project-visual figure, .paper-visual figure { margin: 0; }
 .project-visual img, .paper-visual img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; border: 1px solid var(--border); border-radius: 8px; background: var(--wash); }
 .project-visual figcaption, .paper-visual figcaption { margin-top: 5px; color: var(--muted); font-size: 12px; line-height: 1.4; }
 .project-visual:hover img, .paper-visual:hover img { border-color: var(--accent); }
+.academic-lower-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 54px; }
+.academic-lower-grid .scholar-section { min-width: 0; margin-top: 0; padding: 24px; border: 1px solid var(--border); border-radius: 18px; background: color-mix(in srgb, var(--card) 90%, transparent); box-shadow: 0 12px 30px rgb(22 47 71 / 5%); }
+.academic-lower-grid .section-heading { font-size: 26px; }
+.academic-lower-grid .timeline, .academic-lower-grid .competition-list { border-top-color: color-mix(in srgb, var(--border) 85%, transparent); }
+@keyframes gentle-float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-7px) rotate(1deg); } }
 .not-found { padding-block: 100px }
 .not-found h1 { margin-bottom: 10px }
 .timeline { border-top: 1px solid var(--border); }
@@ -256,15 +283,17 @@ dialog::backdrop { background: rgb(5 15 39 / 42%); backdrop-filter: blur(4px) }
 }
 @media (max-width: 900px) {
   .wrap { width: 90% }
-  .bio { gap: 3%; padding-top: 38px }
+  .academic { width: 90% }
+  .bio-body { grid-template-columns: minmax(0, 1fr) 22%; gap: 4%; padding-inline: 26px; }
+  .bio-art { width: min(100%, 210px); }
   .biography p, .research-copy { font-size: 18px }
-  .software { grid-template-columns: 28% minmax(0, 1fr) }
   .article-grid { display: block; max-width: 730px; margin: auto }
   aside { display: none }
   .mobile-toc { display: block }
 }
 @media (max-width: 710px) {
   .wrap { width: calc(100% - 40px) }
+  .academic { width: calc(100% - 40px) }
   .masthead { min-height: 64px; gap: 10px 12px; flex-wrap: wrap; padding-block: 10px }
   .masthead nav { min-width: 0; max-width: 100%; overflow-x: auto; white-space: nowrap; font-size: 13px; gap: clamp(12px,4vw,25px) }
   .masthead nav a { flex: none; }
@@ -272,9 +301,14 @@ dialog::backdrop { background: rgb(5 15 39 / 42%); backdrop-filter: blur(4px) }
   .utilities button { width: 31px }
   .utilities .icon { width: 17px }
   .masthead:has(nav a:nth-child(4)) nav, .masthead:has(#search-open) nav { order: 2; width: 100%; justify-content: space-between; gap: 6px }
-  .bio { display: block; position: relative; padding-top: 39px }
-  .bio img { position: absolute; width: clamp(76px,19vw,95px); top: 18px; right: 0 }
-  .biography h1 { font-size: clamp(35px,9vw,48px); margin-bottom: 34px }
+  .bio { padding-top: 20px; }
+  .bio-banner { border-radius: 16px; }
+  .bio-banner img { height: clamp(96px, 31vw, 122px); }
+  .bio-banner-caption { right: 10px; bottom: 10px; gap: 5px; font-size: 9px; }
+  .bio-banner-caption span { padding: 5px 7px; }
+  .bio-body { display: block; margin-top: 14px; padding: 22px 20px 20px; border-radius: 16px; }
+  .bio-art { display: none; }
+  .biography h1 { font-size: clamp(35px,9vw,48px); margin-bottom: 24px }
   .biography p, .research-copy { font-size: 17px; line-height: 1.6 }
   .contact { gap: 10px 18px; font-size: 13px; margin-top: 19px }
   .contact a { gap: 6px }
@@ -284,17 +318,26 @@ dialog::backdrop { background: rgb(5 15 39 / 42%); backdrop-filter: blur(4px) }
   .section-heading-row { align-items: baseline; gap: 10px; }
   .section-heading-row .section-heading { margin-bottom: 0; }
   .scholar-link { font-size: 12px; }
-  .software { display: block; padding: 4px 0 20px }
+  .software-grid, .publication-grid, .academic-lower-grid { grid-template-columns: 1fr; gap: 14px; }
+  .software { display: flex; padding: 20px; border-radius: 16px; }
   .software + .software { padding-top: 20px }
   .project-info { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; margin-bottom: 10px }
   .project-info h3, .paper h3 { font-size: 20px }
   .project-info span { font-size: 12px; margin: 0 }
   .project-info .icon { width: 13px; margin-left: 4px }
   .project-copy, .paper p { font-size: 14px; line-height: 1.65 }
+  .project-copy { min-height: 0; }
+  .paper { padding: 20px; border-radius: 16px; }
   .open-source-highlight { display: block; margin-bottom: 15px; }
   .open-source-highlight span { display: block; margin-top: 2px; }
   .project-visuals, .paper-visuals { gap: 10px; margin-top: 13px; }
   .project-visual, .paper-visual { flex: 1 1 calc(50% - 5px); width: auto; min-width: 0; max-width: none; }
+  .bio-stats { gap: 7px; margin-top: 10px; }
+  .bio-stats div { display: block; padding: 10px 11px; border-radius: 11px; }
+  .bio-stats strong { display: block; font-size: 16px; }
+  .bio-stats span { display: block; margin-top: 2px; font-size: 10px; line-height: 1.35; }
+  .academic-lower-grid { margin-top: 36px; }
+  .academic-lower-grid .scholar-section { padding: 20px; border-radius: 16px; }
   .timeline article { display: block; padding: 13px 0; }
   .timeline > article > span { display: block; margin-top: 2px; }
   .timeline h3 { font-size: 18px; }
@@ -326,12 +369,17 @@ dialog::backdrop { background: rgb(5 15 39 / 42%); backdrop-filter: blur(4px) }
   .related { flex-direction: column }
   dialog { margin-top: 6vh }
 }
+@media (min-width: 711px) {
+  .academic-lower-grid #competitions .competition-list { grid-template-columns: 1fr; }
+}
 @media (max-width: 365px) {
   .wrap { width: calc(100% - 30px) }
   .masthead nav { font-size: 12px; gap: 11px }
   .biography h1 { font-size: 32px }
-  .bio img { width: 65px }
   .contact { font-size: 12px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bio-banner img, .bio-art, .software, .paper { animation: none; transition: none; }
 }
 @media print {
   :root, :root[data-scheme=dark] { --ink: black; --accent: #333; --body: black; --soft: #333; --muted: #444; --bg: white }
