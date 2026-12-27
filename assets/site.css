@@ -151,6 +151,9 @@ main { flex: 1 }
 .project-visual:only-child, .paper-visual:only-child { flex-basis: 100%; max-width: none; }
 .paper-visual:only-child { flex: 0 1 auto; max-width: 400px; }
 .paper-visuals--triple .paper-visual { flex-basis: 180px; }
+.paper--mixed-aspect .paper-visual:first-child { flex: 0 1 calc(38% - 6px); max-width: none; }
+.paper--mixed-aspect .paper-visual:nth-child(2) { flex: 0 1 calc(62% - 6px); max-width: none; }
+.paper--mixed-aspect .paper-visual img { aspect-ratio: auto; height: auto; }
 .project-visual figure, .paper-visual figure { margin: 0; }
 .project-visual img, .paper-visual img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; border: 1px solid var(--border); border-radius: 8px; background: var(--wash); }
 .paper-visual:only-child img { width: auto; height: min(340px, 72vw); max-width: 100%; aspect-ratio: auto; object-fit: contain; }
@@ -338,6 +341,8 @@ dialog::backdrop { background: rgb(5 15 39 / 42%); backdrop-filter: blur(4px) }
   .project-visuals, .paper-visuals { gap: 10px; margin-top: 13px; }
   .project-visual, .paper-visual { flex: 1 1 calc(50% - 5px); width: auto; min-width: 0; max-width: none; }
   .paper-visuals--triple .paper-visual { flex-basis: calc(50% - 5px); }
+  .paper--mixed-aspect .paper-visual:first-child { flex-basis: calc(38% - 5px); }
+  .paper--mixed-aspect .paper-visual:nth-child(2) { flex-basis: calc(62% - 5px); }
   .bio-stats { gap: 7px; margin-top: 10px; }
   .bio-stats div { display: block; padding: 10px 11px; border-radius: 11px; }
   .bio-stats strong { display: block; font-size: 16px; }
