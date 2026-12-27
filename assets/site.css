@@ -131,7 +131,7 @@ main { flex: 1 }
 .project-copy p + p { margin-top: 5px; color: var(--soft) }
 .ref { white-space: nowrap; font-size: .86em; font-weight: 700; margin-left: 2px }
 .ref .icon { width: 14px; height: 14px; margin-bottom: 2px }
-.publication-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.publication-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
 .paper { position: relative; display: flex; min-width: 0; flex-direction: column; padding: 24px; border: 1px solid var(--border); border-radius: 18px; background: color-mix(in srgb, var(--card) 90%, transparent); box-shadow: 0 12px 30px rgb(22 47 71 / 5%); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
 .paper h3 { font-size: 22px; font-weight: 600 }
 .paper h3 a { color: var(--ink) }
@@ -144,11 +144,15 @@ main { flex: 1 }
 .open-source-highlight { display: flex; align-items: baseline; gap: 14px; margin: 2px 0 18px; color: var(--accent); font-size: 14px; }
 .open-source-highlight strong { font-weight: 700; }
 .open-source-highlight span { color: var(--soft); }
-.project-visuals, .paper-visuals { display: flex; flex-wrap: wrap; gap: 12px; width: 100%; margin-top: auto; padding-top: 8px; }
+.project-visuals, .paper-visuals { display: flex; flex-wrap: wrap; gap: 12px; width: 100%; padding-top: 8px; }
+.project-visuals { margin-top: auto; }
+.paper-visuals { margin-top: 18px; padding-top: 0; }
 .project-visual, .paper-visual { display: block; flex: 1 1 220px; width: min(360px, 100%); max-width: 360px; }
 .project-visual:only-child, .paper-visual:only-child { flex-basis: 100%; max-width: none; }
+.paper-visual:only-child { flex: 0 1 auto; max-width: 400px; }
 .project-visual figure, .paper-visual figure { margin: 0; }
 .project-visual img, .paper-visual img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; border: 1px solid var(--border); border-radius: 8px; background: var(--wash); }
+.paper-visual:only-child img { width: auto; height: min(340px, 72vw); max-width: 100%; aspect-ratio: auto; object-fit: contain; }
 .project-visual figcaption, .paper-visual figcaption { margin-top: 5px; color: var(--muted); font-size: 12px; line-height: 1.4; }
 .project-visual:hover img, .paper-visual:hover img { border-color: var(--accent); }
 .academic-lower-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 54px; }
